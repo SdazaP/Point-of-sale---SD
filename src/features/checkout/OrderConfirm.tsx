@@ -24,12 +24,12 @@ export function OrderConfirm({ total, method, change, onDone }: OrderConfirmProp
 
       <h2 className="text-2xl font-bold text-text-primary font-heading tracking-tight mb-2">Venta completada</h2>
       <p className="text-text-secondary mb-2">Método: {methodLabel[method] || method}</p>
-      <p className="text-4xl font-bold text-primary mb-2">${total.toFixed(2)}</p>
+      <p className="text-4xl font-bold text-text-primary mb-2">${total.toFixed(2)}</p>
       {change !== undefined && change > 0 && (
         <p className="text-text-secondary">Cambio: <span className="font-bold text-text-primary">${change.toFixed(2)}</span></p>
       )}
 
-      <Button variant="primary" size="lg" className="mt-10 w-full max-w-xs shadow-btn-primary" onClick={onDone}>
+      <Button variant="primary" size="lg" className="mt-10 w-full max-w-xs" onClick={onDone}>
         Nueva venta
       </Button>
     </div>

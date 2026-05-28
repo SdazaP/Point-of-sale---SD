@@ -11,13 +11,13 @@ export function CartItemRow({ item, onUpdateQuantity, onRemove }: CartItemRowPro
   return (
     <div className="flex items-center gap-3 py-3 border-b border-border last:border-0">
       <div className="flex-1 min-w-0">
-        <p className="font-semibold text-text-primary truncate">{item.name}</p>
+        <p className="font-medium text-text-primary truncate">{item.name}</p>
         {item.modifiers.length > 0 && (
           <p className="text-xs text-text-muted truncate">
             {item.modifiers.map((m) => m.name).join(', ')}
           </p>
         )}
-        <p className="text-sm font-bold text-primary">${(item.price * item.quantity).toFixed(2)}</p>
+        <p className="text-sm font-bold text-text-primary">${(item.price * item.quantity).toFixed(2)}</p>
       </div>
 
       <div className="flex items-center gap-2">
@@ -32,7 +32,7 @@ export function CartItemRow({ item, onUpdateQuantity, onRemove }: CartItemRowPro
         <button
           type="button"
           onClick={() => onRemove(item.product_id)}
-          className="w-10 h-10 flex items-center justify-center rounded-full text-text-muted hover:text-error hover:bg-red-50 transition-colors"
+          className="w-10 h-10 flex items-center justify-center rounded-full text-text-muted hover:text-error hover:bg-red-hover transition-colors"
           aria-label="Eliminar"
         >
           <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

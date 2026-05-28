@@ -11,8 +11,8 @@ export function ProductCard({ product, onSelect }: ProductCardProps) {
       type="button"
       onClick={() => onSelect(product)}
       className="flex flex-col items-center rounded-card border border-border bg-surface p-4
-        shadow-sm hover:shadow-card-hover hover:-translate-y-[2px]
-        active:shadow-inner active:bg-[#FAFAFA]
+        hover:shadow-card-hover hover:-translate-y-[2px]
+        active:shadow-inner active:bg-neutral-400
         transition-all duration-200 min-h-[120px] select-none"
     >
       {product.image_url && (
@@ -23,10 +23,10 @@ export function ProductCard({ product, onSelect }: ProductCardProps) {
           loading="lazy"
         />
       )}
-      <span className="text-sm font-semibold text-text-primary text-center leading-tight line-clamp-2 font-sans">
+      <span className="text-sm font-medium text-text-primary text-center leading-tight line-clamp-2 font-sans">
         {product.name}
       </span>
-      <span className="text-base font-bold text-primary mt-1">
+      <span className="text-base font-bold text-text-primary mt-1">
         ${product.price.toFixed(2)}
       </span>
     </button>

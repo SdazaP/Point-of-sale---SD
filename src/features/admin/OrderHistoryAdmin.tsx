@@ -55,7 +55,7 @@ export function OrderHistoryAdmin() {
       {isLoading ? (
         <div className="space-y-2">
           {Array.from({ length: 4 }).map((_, i) => (
-            <div key={i} className="h-20 bg-[#F5F5F5] rounded-card animate-pulse" />
+            <div key={i} className="h-20 bg-neutral-100 rounded-card animate-pulse" />
           ))}
         </div>
       ) : !filtered?.length ? (
@@ -72,7 +72,7 @@ export function OrderHistoryAdmin() {
                 <button
                   type="button"
                   onClick={() => toggleExpand(order.order_id)}
-                  className="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-[#FAFAFA] transition-colors"
+                  className="w-full flex items-center gap-3 px-4 py-3 text-left hover:bg-neutral-400 transition-colors"
                 >
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
@@ -80,11 +80,11 @@ export function OrderHistoryAdmin() {
                         #{order.order_id.slice(0, 6)}
                       </span>
                       <span className={`text-xs px-1.5 py-0.5 rounded-chip font-medium
-                        ${order.status === 'paid' ? 'bg-success/10 text-success' : 'bg-[#F5F5F5] text-text-muted'}`}>
+                        ${order.status === 'paid' ? 'bg-success/10 text-success' : 'bg-neutral-100 text-text-muted'}`}>
                         {order.status}
                       </span>
                     </div>
-                    <p className="text-sm font-semibold text-text-primary mt-0.5">
+                    <p className="text-sm font-medium text-text-primary mt-0.5">
                       ${order.total.toFixed(2)}
                     </p>
                   </div>
@@ -95,7 +95,7 @@ export function OrderHistoryAdmin() {
                 </button>
 
                 {isExpanded && (
-                  <div className="border-t border-border px-4 py-3 bg-[#FAFAFA]">
+                  <div className="border-t border-border px-4 py-3 bg-neutral-400">
                     <div className="flex items-center gap-2 text-xs text-text-muted mb-2">
                       {order.payment_method && (
                         <span className="px-2 py-0.5 rounded-chip bg-primary-light text-primary font-medium capitalize">

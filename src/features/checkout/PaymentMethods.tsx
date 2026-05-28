@@ -20,7 +20,7 @@ export function PaymentMethods({ total, onSelect, onCancel }: PaymentMethodsProp
         <button
           type="button"
           onClick={onCancel}
-          className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-[#F5F5F5]"
+          className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-neutral-100"
         >
           <svg className="w-6 h-6 text-text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -29,7 +29,7 @@ export function PaymentMethods({ total, onSelect, onCancel }: PaymentMethodsProp
       </div>
 
       <div className="flex-1 flex flex-col items-center justify-center gap-6 px-6">
-        <p className="text-3xl font-bold text-primary">${total.toFixed(2)}</p>
+        <p className="text-3xl font-bold text-text-primary">${total.toFixed(2)}</p>
         <p className="text-text-secondary -mt-4">Total a cobrar</p>
 
         <div className="w-full max-w-sm flex flex-col gap-3">
@@ -43,7 +43,7 @@ export function PaymentMethods({ total, onSelect, onCancel }: PaymentMethodsProp
                 transition-all min-h-[64px] select-none"
             >
               <span className="text-3xl">{m.icon}</span>
-              <span className="text-lg font-semibold text-text-primary">{m.label}</span>
+              <span className="text-lg font-medium text-text-primary">{m.label}</span>
             </button>
           ))}
         </div>

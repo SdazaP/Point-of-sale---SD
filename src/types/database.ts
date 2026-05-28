@@ -3,7 +3,7 @@ export type UserRole = 'admin' | 'worker'
 export interface Profile {
   id: string
   name: string
-  pin: string
+  email: string | null
   role: UserRole
   active: boolean
   created_at: string

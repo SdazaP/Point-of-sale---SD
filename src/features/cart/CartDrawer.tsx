@@ -27,14 +27,14 @@ export function CartDrawer({
     <>
       {isOpen && (
         <div
-          className="fixed inset-0 bg-[rgba(10,10,10,0.4)] z-40 transition-opacity"
+          className="fixed inset-0 bg-overlay z-40 transition-opacity"
           onClick={onClose}
         />
       )}
 
       <div
-        className={`fixed bottom-0 left-0 right-0 z-50 bg-surface rounded-t-card shadow-2xl
-          transition-transform duration-300 ease-out
+          className={`fixed bottom-0 left-0 right-0 z-50 bg-surface rounded-t-card
+          transition-transform duration-200 ease-out
           max-h-[75dvh] flex flex-col
           ${isOpen ? 'translate-y-0' : 'translate-y-full'}`}
       >
@@ -43,7 +43,7 @@ export function CartDrawer({
           <button
             type="button"
             onClick={onClose}
-            className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-[#F5F5F5] transition-colors"
+            className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-neutral-100 transition-colors"
           >
             <svg className="w-6 h-6 text-text-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />

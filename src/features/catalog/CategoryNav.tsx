@@ -12,10 +12,10 @@ export function CategoryNav({ categories, activeId, onChange }: CategoryNavProps
       <button
         type="button"
         onClick={() => onChange(null)}
-        className={`shrink-0 px-5 py-2.5 rounded-chip text-sm font-semibold transition-all duration-200 min-h-[44px] whitespace-nowrap
+          className={`shrink-0 px-3 py-1 rounded-chip text-xs font-medium transition-all duration-200 min-h-[32px] whitespace-nowrap
           ${activeId === null
             ? 'bg-primary text-white'
-            : 'bg-[#F5F5F5] text-text-secondary hover:bg-[#EEEEEE]'
+            : 'bg-neutral-100 text-text-secondary hover:bg-neutral-200'
           }`}
       >
         Todos
@@ -25,10 +25,10 @@ export function CategoryNav({ categories, activeId, onChange }: CategoryNavProps
           key={cat.id}
           type="button"
           onClick={() => onChange(cat.id)}
-          className={`shrink-0 px-5 py-2.5 rounded-chip text-sm font-semibold transition-all duration-200 min-h-[44px] whitespace-nowrap
+          className={`shrink-0 px-3 py-1 rounded-chip text-xs font-medium transition-all duration-200 min-h-[32px] whitespace-nowrap
             ${activeId === cat.id
               ? 'bg-primary text-white'
-              : 'bg-[#F5F5F5] text-text-secondary hover:bg-[#EEEEEE]'
+              : 'bg-neutral-100 text-text-secondary hover:bg-neutral-200'
             }`}
         >
           {cat.name}

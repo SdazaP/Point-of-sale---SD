@@ -1,19 +1,25 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #6366F1;
-  --color-primary-hover: #4F46E5;
-  --color-primary-light: #EEF2FF;
-  --color-secondary: #20970B;
-  --color-surface: #FFFFFF;
-  --color-background: #FAFAFA;
-  --color-text-primary: #0A0A0A;
-  --color-text-secondary: #6B6B6B;
-  --color-text-muted: #9C9C9C;
-  --color-border: #E8E8EC;
-  --color-success: #10B981;
-  --color-warning: #F59E0B;
-  --color-error: #EF4444;
+  --color-primary: var(--c-primary);
+  --color-primary-hover: var(--c-primary-hover);
+  --color-primary-light: var(--c-primary-light);
+  --color-surface: var(--c-surface);
+  --color-background: var(--c-background);
+  --color-text-primary: var(--c-text-primary);
+  --color-text-secondary: var(--c-text-secondary);
+  --color-text-muted: var(--c-text-muted);
+  --color-border: var(--c-border);
+  --color-success: var(--c-success);
+  --color-warning: var(--c-warning);
+  --color-error: var(--c-error);
+  --color-overlay: var(--c-overlay);
+  --color-neutral-100: var(--c-neutral-100);
+  --color-neutral-200: var(--c-neutral-200);
+  --color-neutral-300: var(--c-neutral-300);
+  --color-neutral-400: var(--c-neutral-400);
+  --color-red-hover: var(--c-red-hover);
+  --color-red-active: var(--c-red-active);
 
   --font-sans: 'DM Sans', system-ui, sans-serif;
   --font-heading: 'General Sans', 'DM Sans', sans-serif;
@@ -31,11 +37,57 @@
   --spacing-grid: 4px;
 }
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --c-primary: #6366F1;
+  --c-primary-hover: #4F46E5;
+  --c-primary-light: #EEF2FF;
+  --c-surface: #FFFFFF;
+  --c-background: #FAFAFA;
+  --c-text-primary: #0A0A0A;
+  --c-text-secondary: #6B6B6B;
+  --c-text-muted: #9C9C9C;
+  --c-border: #E8E8EC;
+  --c-success: #10B981;
+  --c-warning: #F59E0B;
+  --c-error: #EF4444;
+  --c-overlay: rgba(10, 10, 10, 0.4);
+  --c-neutral-100: #F5F5F5;
+  --c-neutral-200: #EEEEEE;
+  --c-neutral-300: #E0E0E0;
+  --c-neutral-400: #FAFAFA;
+  --c-red-hover: #fee2e2;
+  --c-red-active: #fecaca;
+}
+
+.dark {
+  --c-primary: #818CF8;
+  --c-primary-hover: #6366F1;
+  --c-primary-light: #1e1b4b;
+  --c-surface: #1E1E24;
+  --c-background: #141417;
+  --c-text-primary: #F0F0F0;
+  --c-text-secondary: #A0A0A0;
+  --c-text-muted: #6B6B6B;
+  --c-border: #2E2E38;
+  --c-success: #34D399;
+  --c-warning: #FBBF24;
+  --c-error: #F87171;
+  --c-overlay: rgba(0, 0, 0, 0.6);
+  --c-neutral-100: #2A2A30;
+  --c-neutral-200: #33333A;
+  --c-neutral-300: #3E3E46;
+  --c-neutral-400: #25252B;
+  --c-red-hover: #3B1C1C;
+  --c-red-active: #4A2424;
+}
+
 body {
   font-family: var(--font-sans);
   font-size: 15px;
-  color: var(--color-text-primary);
-  background: var(--color-background);
+  color: var(--c-text-primary);
+  background: var(--c-background);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

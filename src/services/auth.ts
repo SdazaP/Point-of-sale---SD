@@ -1,25 +1,34 @@
 import { supabase } from '../lib/supabase'
 import type { Profile } from '../types/database'
 
-export async function loginWithPin(pin: string): Promise<Profile | null> {
+export async function signIn(username: string, password: string) {
+  const email = `${username}@bm-mojitos.net`
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password })
+  if (error) return { error: error.message, data: null }
+  if (data.session) {
+    await supabase.auth.setSession({
+      access_token: data.session.access_token,
+      refresh_token: data.session.refresh_token,
+    })
+  }
+  return { error: null, data }
+}
+
+export async function signOut() {
+  await supabase.auth.signOut()
+}
+
+export async function getProfile(userId: string): Promise<Profile | null> {
   const { data, error } = await supabase
     .from('profiles')
     .select('*')
-    .eq('pin', pin)
+    .eq('id', userId)
     .eq('active', true)
     .single()
 
   if (error || !data) return null
-  return data
-}
-
-export async function getProfileByAuthId(authId: string): Promise<Profile | null> {
-  const { data, error } = await supabase
-    .from('profiles')
-    .select('*')
-    .eq('id', authId)
-    .single()
-
-  if (error || !data) return null
-  return data
+  return {
+    ...data,
+    email: null,
+  }
 }
